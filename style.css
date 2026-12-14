@@ -165,3 +165,84 @@ body.light .birthday-lock{background:radial-gradient(circle at 50% 10%,#f2dfe3,t
 @keyframes wishFormReveal{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
 @media(max-width:380px){.birthday-cake{transform:scale(.9);transform-origin:top center;margin-bottom:-18px}.wish-cake-stage.cake-blown .birthday-cake{transform:translateY(-9px) scale(.84)}}
 @media(prefers-reduced-motion:reduce){.candle-flame,.blow-countdown.count-pop{animation:none}.wish-cake-stage,#wishFormCard{animation-duration:.01ms}}
+
+
+/* Premium pastel birthday cake redesign */
+.birthday-cake{
+  width:260px;height:205px;
+  filter:drop-shadow(0 18px 24px rgba(0,0,0,.28));
+}
+.cake-plate{
+  left:4px;bottom:5px;width:252px;height:19px;
+  border:2px solid rgba(255,255,255,.7);
+  background:linear-gradient(180deg,#fff8fb 0%,#d8c5e8 58%,#9c83b3 100%);
+  box-shadow:0 5px 0 rgba(111,76,132,.28),inset 0 2px 4px #fff;
+}
+.cake-bottom{
+  left:28px;bottom:24px;width:204px;height:72px;
+  border-radius:17px 17px 23px 23px;
+  background:linear-gradient(100deg,#b98bcf 0%,#f4c5dc 24%,#fff0f5 51%,#e9b4d2 76%,#a77dbd 100%);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:inset 0 -10px 0 rgba(132,83,155,.13),inset 0 4px 9px rgba(255,255,255,.7),0 7px 12px rgba(66,35,78,.16);
+}
+.cake-bottom:after{
+  left:0;right:0;bottom:9px;height:14px;
+  background:radial-gradient(circle at 10px 0,#fff8fb 8px,transparent 9px) 0 0/25px 16px repeat-x;
+  filter:drop-shadow(0 2px 1px rgba(146,91,151,.12));
+}
+.cake-bottom:before{
+  content:"🍓     ✦     🍓";
+  position:absolute;z-index:5;left:0;right:0;top:17px;
+  color:#fff;font-size:15px;letter-spacing:12px;text-align:center;
+  text-shadow:0 2px 5px rgba(117,65,104,.2);
+}
+.cake-middle{
+  left:48px;bottom:91px;width:164px;height:48px;
+  border-radius:15px 15px 10px 10px;
+  background:linear-gradient(100deg,#d6b9ed 0%,#fff0f7 48%,#c6a0df 100%);
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:inset 0 -7px rgba(151,106,180,.12),inset 0 4px 8px rgba(255,255,255,.8);
+}
+.cake-middle:after{
+  left:-1px;right:-1px;bottom:-7px;height:15px;
+  border-radius:0 0 50% 50%;
+  background:radial-gradient(circle at 9px 0,#fff4fa 8px,transparent 9px) 0 0/21px 16px repeat-x;
+}
+.cake-middle:before{
+  content:"";
+  position:absolute;left:13px;right:13px;top:16px;height:5px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff 0 2px,transparent 2.8px) 0 0/18px 5px repeat-x;
+  opacity:.95;
+}
+.cake-top{
+  left:48px;bottom:130px;width:164px;height:24px;
+  border-radius:50%;
+  background:linear-gradient(180deg,#fffafd 0%,#f8ddec 58%,#d9b5e8 100%);
+  border:2px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 3px 5px rgba(255,255,255,.9),0 3px 7px rgba(107,66,125,.12);
+}
+.cake-top:before{
+  content:"✦  •  ♡  •  ✦";
+  position:absolute;inset:1px 0 auto;
+  color:#b47cb9;font-size:10px;letter-spacing:5px;text-align:center;
+}
+.candle{
+  left:123px;bottom:147px;width:14px;height:48px;
+  border-radius:5px 5px 3px 3px;
+  background:repeating-linear-gradient(135deg,#fff9fc 0 7px,#d69acb 7px 13px);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset -3px 0 4px rgba(125,75,135,.14),0 3px 7px rgba(0,0,0,.16);
+}
+.candle-wick{left:5px;background:#51404c}
+.candle-flame{
+  left:1px;top:-29px;width:12px;height:23px;
+  background:radial-gradient(ellipse at 50% 70%,#fff 0 17%,#fff0a9 30%,#ffc45d 56%,#ff8c67 78%,transparent 100%);
+  filter:drop-shadow(0 0 7px #ffc36a) drop-shadow(0 0 15px rgba(255,145,95,.6));
+}
+.cake-caption{margin-top:10px;color:#d8b8d4;font-size:19px}
+body.light .cake-caption{color:#8c638e}
+@media(max-width:380px){
+  .birthday-cake{transform:scale(.86);transform-origin:top center;margin-bottom:-28px}
+  .wish-cake-stage.cake-blown .birthday-cake{transform:translateY(-9px) scale(.8)}
+}
