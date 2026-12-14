@@ -139,3 +139,29 @@ body.light .birthday-lock{background:radial-gradient(circle at 50% 10%,#f2dfe3,t
 
 /* Kuromi Catch game */
 .falling-kuromi{position:absolute;z-index:4;left:0;top:0;width:clamp(42px,11vw,64px);height:clamp(48px,13vw,76px);object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 5px 8px rgba(0,0,0,.3));}
+
+/* Make-a-wish candle countdown */
+.wish-cake-stage{width:min(100%,430px);margin:18px auto 24px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;animation:cakeStageIn .75s ease both}
+.blow-heading{margin:0 0 2px;color:var(--accent);font-family:'Cormorant Garamond',serif;font-size:clamp(27px,7vw,36px);font-weight:700;letter-spacing:.04em}
+.blow-countdown{height:66px;min-width:70px;display:grid;place-items:center;color:var(--text);font-family:'Cormorant Garamond',serif;font-size:58px;font-weight:700;line-height:1;text-shadow:0 0 25px rgba(201,107,120,.35)}
+.blow-countdown.count-pop{animation:blowCountPop .42s cubic-bezier(.2,.8,.2,1) both}
+.birthday-cake{width:230px;height:190px;position:relative;margin:0 auto;filter:drop-shadow(0 16px 22px rgba(0,0,0,.24));transition:transform .75s ease,opacity .75s ease}
+.cake-plate{position:absolute;bottom:3px;left:5px;width:220px;height:17px;border-radius:50%;background:linear-gradient(180deg,#e9cbd5,#9e7184);border:2px solid rgba(255,255,255,.38)}
+.cake-bottom{position:absolute;bottom:18px;left:25px;width:180px;height:67px;border-radius:12px 12px 20px 20px;background:linear-gradient(90deg,#8e4c65,#d58da0 48%,#8e4c65);box-shadow:inset 0 -9px rgba(76,35,59,.16)}
+.cake-bottom:after{content:"";position:absolute;left:0;right:0;bottom:12px;height:9px;background:radial-gradient(circle at 9px 0,#f7dce3 8px,transparent 9px) 0 0/22px 16px repeat-x}
+.cake-middle{position:absolute;bottom:78px;left:39px;width:152px;height:48px;border-radius:11px 11px 8px 8px;background:linear-gradient(90deg,#b96b83,#f0b8c4 50%,#b96b83);box-shadow:inset 0 -6px rgba(95,47,69,.12)}
+.cake-middle:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:12px;border-radius:0 0 50% 50%;background:#f8dce2}
+.cake-top{position:absolute;z-index:2;bottom:120px;left:39px;width:152px;height:24px;border-radius:50%;background:linear-gradient(180deg,#ffe5e9,#e9aebb);border:2px solid rgba(255,255,255,.45)}
+.candle{position:absolute;z-index:4;bottom:137px;left:111px;width:13px;height:48px;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(135deg,#fff1f4 0 6px,#b86b83 6px 11px);box-shadow:0 2px 7px #0003}
+.candle-wick{position:absolute;top:-5px;left:5px;width:3px;height:7px;border-radius:2px;background:#38242c}
+.candle-flame{position:absolute;z-index:2;left:1px;top:-28px;width:11px;height:22px;border-radius:55% 45% 55% 45%;transform:rotate(8deg);transform-origin:50% 100%;background:radial-gradient(ellipse at 50% 68%,#fff8c9 0 20%,#ffd36e 42%,#ff8a43 72%,rgba(255,110,55,0) 100%);filter:drop-shadow(0 0 9px #ffb45c);animation:candleFlicker .72s ease-in-out infinite alternate;transition:opacity .25s,transform .35s}
+.candle-flame.blown-out,.candle-flame.blown-out{opacity:0;transform:translateY(-12px) scale(.2) rotate(35deg);animation:none}
+.cake-caption{margin:12px 0 0;color:var(--muted);font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.03em}
+.wish-cake-stage.cake-blown .birthday-cake{transform:translateY(-9px) scale(.92);opacity:.68}
+#wishFormCard{animation:wishFormReveal .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cakeStageIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes blowCountPop{0%{opacity:0;transform:scale(.55) translateY(8px)}65%{opacity:1;transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes candleFlicker{from{transform:rotate(-5deg) scale(.94);filter:drop-shadow(0 0 7px #ffb45c)}to{transform:rotate(6deg) scale(1.08);filter:drop-shadow(0 0 13px #ff9a48)}}
+@keyframes wishFormReveal{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:380px){.birthday-cake{transform:scale(.9);transform-origin:top center;margin-bottom:-18px}.wish-cake-stage.cake-blown .birthday-cake{transform:translateY(-9px) scale(.84)}}
+@media(prefers-reduced-motion:reduce){.candle-flame,.blow-countdown.count-pop{animation:none}.wish-cake-stage,#wishFormCard{animation-duration:.01ms}}
