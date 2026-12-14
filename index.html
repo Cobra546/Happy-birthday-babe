@@ -126,13 +126,23 @@
       <p class="eyebrow">Final Chapter</p>
       <h2>Make a wish, Keeno ⭐</h2>
       <p class="body-copy">Close your eyes, make a wish, then write it below. Your wish will be saved privately for the birthday surprise. 💌</p>
-      <div class="wish-card">
+      <div class="wish-cake-stage" id="wishCakeStage" aria-label="A birthday cake with one lit candle">
+        <p class="blow-heading" id="blowHeading">Blow in...</p>
+        <div class="blow-countdown" id="blowCountdown" aria-live="polite">3</div>
+        <div class="birthday-cake" aria-hidden="true">
+          <div class="candle"><span class="candle-flame" id="candleFlame"></span><span class="candle-wick"></span></div>
+          <div class="cake-top"></div><div class="cake-middle"></div><div class="cake-bottom"></div>
+          <div class="cake-plate"></div>
+        </div>
+        <p class="cake-caption">Make a little wish, Keeno ✨</p>
+      </div>
+      <div class="wish-card hidden" id="wishFormCard">
         <textarea id="wishInput" maxlength="1000" placeholder="Write your birthday wish here..." aria-label="Birthday wish"></textarea>
         <div class="wish-meta"><span>Max 1000 characters</span><span id="wishCount">0/1000</span></div>
         <button class="primary" id="wishBtn">💌 Send My Wish</button>
         <p class="wish-status" id="wishStatus" role="status"></p>
       </div>
-      <button class="primary" id="finalBtn">🎆 Reveal the Finale</button>
+      <button class="primary hidden" id="finalBtn">🎆 Reveal the Finale</button>
     </section>
 
     <section class="section finale" id="finale">
