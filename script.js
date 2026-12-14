@@ -13,11 +13,40 @@ if(!isBirthday&&now>birthdayStart)birthdayStart.setFullYear(birthdayStart.getFul
 const accessAllowed=isBirthday||isTest;
 function lockSite(){document.body.innerHTML=`<main class="birthday-lock"><div class="lock-orb lock-orb-a"></div><div class="lock-orb lock-orb-b"></div><div class="lock-sparkles" aria-hidden="true">✦　♡　✧　♡　✦</div><section class="lock-card"><div class="lock-icon">🎀</div><p class="lock-eyebrow">A little surprise is waiting</p><h1>Keeno's<br><span>Birthday Story</span> ♡</h1><p class="lock-copy">Something cute and special is being saved for <b>2 June</b>. Until then, let the little moments count. ✨</p><div class="lock-count-wrap"><div class="lock-label">The countdown begins</div><div id="lockCountdown" class="lock-countdown" aria-label="Birthday countdown"><div class="lock-time-card"><div><strong class="lock-digit" data-lock-unit="days">00</strong><small>Days</small></div></div><span class="lock-time-sep">:</span><div class="lock-time-card"><div><strong class="lock-digit" data-lock-unit="hours">00</strong><small>Hours</small></div></div><span class="lock-time-sep">:</span><div class="lock-time-card"><div><strong class="lock-digit" data-lock-unit="minutes">00</strong><small>Minutes</small></div></div><span class="lock-time-sep">:</span><div class="lock-time-card"><div><strong class="lock-digit" data-lock-unit="seconds">00</strong><small>Seconds</small></div></div></div><div class="lock-date">02 · 06 · birthday day 🎂</div></div><div class="lock-divider"><i></i><span>♡</span><i></i></div><p class="lock-note">Come back when the countdown reaches zero</p></section></main>`;const els={days:document.querySelector('[data-lock-unit="days"]'),hours:document.querySelector('[data-lock-unit="hours"]'),minutes:document.querySelector('[data-lock-unit="minutes"]'),seconds:document.querySelector('[data-lock-unit="seconds"]')};let previous={};function updateLock(){const left=birthdayStart-new Date();if(left<=0){location.reload();return;}let total=Math.floor(left/1000);const days=Math.floor(total/86400);total%=86400;const hours=Math.floor(total/3600);total%=3600;const minutes=Math.floor(total/60);const seconds=total%60;const values={days:String(days).padStart(2,'0'),hours:String(hours).padStart(2,'0'),minutes:String(minutes).padStart(2,'0'),seconds:String(seconds).padStart(2,'0')};Object.entries(values).forEach(([unit,value])=>{const el=els[unit];if(el&&previous[unit]!==value){el.textContent=value;el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');previous[unit]=value;}});}updateLock();setInterval(updateLock,1000);throw new Error('Birthday site locked');}
 if(!accessAllowed)lockSite();
+let wishIntroTimer=null;
+function startWishIntro(){
+  clearInterval(wishIntroTimer);
+  const stage=$('#wishCakeStage'),form=$('#wishFormCard'),finalBtn=$('#finalBtn');
+  const flame=$('#candleFlame'),count=$('#blowCountdown'),heading=$('#blowHeading');
+  if(!stage||!form||!finalBtn||!flame||!count||!heading)return;
+  stage.classList.remove('cake-blown');
+  form.classList.add('hidden');
+  finalBtn.classList.add('hidden');
+  flame.classList.remove('blown-out');
+  heading.textContent='Blow in...';
+  count.textContent='3';
+  let remaining=3;
+  wishIntroTimer=setInterval(()=>{
+    remaining--;
+    if(remaining>0){count.textContent=String(remaining);count.classList.remove('count-pop');void count.offsetWidth;count.classList.add('count-pop');return;}
+    clearInterval(wishIntroTimer);
+    count.textContent='♡';
+    count.classList.remove('count-pop');
+    flame.classList.add('blown-out');
+    heading.textContent='Make a wish!';
+    setTimeout(()=>{
+      stage.classList.add('cake-blown');
+      form.classList.remove('hidden');
+      finalBtn.classList.remove('hidden');
+    },850);
+  },1000);
+}
 function show(id){
   sections.forEach(x=>x.classList.toggle('active',x.id===id));
   window.scrollTo({top:0,behavior:'smooth'});
   if(id==='memories')playMemoryIntro();
   if(id==='letter')typeLetter();
+  if(id==='wishes')startWishIntro();
 }
 function playMemoryIntro(){
   const intro=$('#memoryIntro'),content=$('#memoryContent');
